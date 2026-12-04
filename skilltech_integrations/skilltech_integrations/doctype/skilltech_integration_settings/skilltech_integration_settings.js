@@ -7,7 +7,7 @@ frappe.ui.form.on("SkillTech Integration Settings", {
 		const row = (app, label) =>
 			`<div style="margin:4px 0">${p[app] ? "✅" : "⚪"} <b>${label}</b> ${p[app] ? __("installed on this site") : __("not installed: this link stays off")}</div>`;
 		frm.get_field("partner_status").$wrapper.html(
-			row("erpnext", "ERPNext") + row("lms", "Frappe LMS") + row("education", "Education")
+			row("erpnext", "ERPNext") + row("lms", "Frappe LMS") + row("education", "Education") + row("hrms", "HRMS") + row("enest_stock", "enest_stock")
 		);
 		if (p.erpnext && frm.doc.enable_erpnext_accounting) {
 			frm.add_custom_button(__("Post missing to ERPNext"), () =>

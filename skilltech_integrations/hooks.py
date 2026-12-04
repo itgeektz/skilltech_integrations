@@ -38,6 +38,13 @@ doc_events = {
 	"Cohort": {
 		"on_update": "skilltech_integrations.lms_link.on_cohort_update",
 	},
+	"Staff Member": {
+		"after_insert": "skilltech_integrations.hrms_link.on_staff_insert",
+	},
+	# Employee exists only with ERPNext; the handler checks that the HRMS link is active
+	"Employee": {
+		"on_update": "skilltech_integrations.hrms_link.on_employee_update",
+	},
 }
 
 app_include_js = "/assets/skilltech_integrations/js/integrations_desk.js"

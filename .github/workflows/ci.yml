@@ -21,6 +21,7 @@ jobs:
             education: v15.6.0
             payments: version-15
             lms: main
+            hrms: version-15
           - frappe: version-16
             python: "3.14"
             node: "24"
@@ -28,6 +29,7 @@ jobs:
             education: v16.1.0
             payments: version-16
             lms: main
+            hrms: version-16
     services:
       mariadb:
         image: mariadb:11.8
@@ -75,6 +77,8 @@ jobs:
             bench get-app --skip-assets --branch ${{ matrix.education }} https://github.com/frappe/education
             bench get-app --skip-assets --branch ${{ matrix.payments }} https://github.com/frappe/payments
             bench get-app --skip-assets --branch ${{ matrix.lms }} https://github.com/frappe/lms
+            bench get-app --skip-assets --branch ${{ matrix.hrms }} https://github.com/frappe/hrms
+            bench get-app --skip-assets https://github.com/itgeektz/enest_stock
           fi
           bench get-app $GITHUB_WORKSPACE/app
       - name: Bench doctor (pre-install checks)
@@ -90,6 +94,6 @@ jobs:
           bench --site test.local install-app $APP
           if [ "$APP" = "skilltech_integrations" ]; then
             # installed after SkillTech, the way most schools will add them
-            for p in erpnext education payments lms; do bench --site test.local install-app $p; done
+            for p in erpnext education payments lms hrms enest_stock; do bench --site test.local install-app $p; done
           fi
           bench --site test.local run-tests --app $APP

@@ -21,6 +21,11 @@ MOBILE_CHANNELS = ("M-Pesa Paybill / Till", "M-Pesa STK Push", "Airtel Money", "
 
 
 # ------------------------------------------------------------------ setup helpers
+def is_mapped(school_company):
+	"""School Companies without an ERPNext Company are simply not posted (e.g. ERPNext installed only for HRMS)."""
+	return bool(school_company and frappe.db.get_value("School Company", school_company, "erpnext_company"))
+
+
 def company_map(school_company):
 	sc = frappe.get_doc("School Company", school_company)
 	m = frappe._dict(
@@ -158,7 +163,7 @@ def _sales_invoice(company, customer, posting_date, currency, lines, m, remarks,
 
 
 def on_fee_invoice_submit(doc, method=None):
-	if not active("erpnext"):
+	if not active("erpnext") or not is_mapped(doc.school_company):
 		return
 	m = company_map(doc.school_company)
 	posting = getdate(doc.posting_date)
@@ -216,11 +221,15 @@ def on_fee_payment_submit(doc, method=None):
 	if not active("erpnext"):
 		return
 	inv = frappe.get_doc("Fee Invoice", doc.fee_invoice)
+	if not is_mapped(inv.school_company):
+		return
 	target_si = (doc.channel == "Sponsor" and inv.get("erpnext_sponsor_invoice")) or inv.get("erpnext_sales_invoice")
 	if doc.channel == "Waiver":
 		frappe.msgprint(_("Waivers are not posted to ERPNext. Create a Credit Note there if your accountant needs one."), indicator="orange")
 		return
 	if not target_si:
+		if not inv.get("erpnext_sales_invoice"):
+			return  # invoice was not posted (company mapped later): post_missing handles both in order
 		frappe.throw(_("Fee Invoice {0} has no ERPNext Sales Invoice yet. Use 'Post missing to ERPNext' in SkillTech Integration Settings.").format(inv.name))
 	m = company_map(inv.school_company)
 	mop_name, mop_type, account = account_for_channel(doc.channel, m)
@@ -293,8 +302,10 @@ def post_missing(from_date=None):
 	for name in frappe.get_all("Fee Invoice", filters=f, pluck="name", order_by="posting_date asc"):
 		frappe.db.savepoint("stk_post")
 		try:
-			on_fee_invoice_submit(frappe.get_doc("Fee Invoice", name))
-			posted["invoices"] += 1
+			inv = frappe.get_doc("Fee Invoice", name)
+			on_fee_invoice_submit(inv)
+			if inv.get("erpnext_sales_invoice"):
+				posted["invoices"] += 1
 		except Exception as e:
 			frappe.db.rollback(save_point="stk_post")
 			frappe.clear_last_message()
@@ -305,8 +316,10 @@ def post_missing(from_date=None):
 	for name in frappe.get_all("Fee Payment", filters=pf, pluck="name", order_by="payment_date asc"):
 		frappe.db.savepoint("stk_post")
 		try:
-			on_fee_payment_submit(frappe.get_doc("Fee Payment", name))
-			posted["payments"] += 1
+			pay = frappe.get_doc("Fee Payment", name)
+			on_fee_payment_submit(pay)
+			if pay.get("erpnext_payment_entry"):
+				posted["payments"] += 1
 		except Exception as e:
 			frappe.db.rollback(save_point="stk_post")
 			frappe.clear_last_message()

@@ -40,6 +40,12 @@ Applicant and Sponsor). An applicant's customer carries over to their Trainee re
 
 Links to the ERPNext documents are shown on the Fee Invoice and Fee Payment forms.
 
+## ERPNext installed for HR only
+
+HRMS needs ERPNext. A School Company with no *ERPNext Company* set is simply **not posted**: fees work as
+before, and each invoice shows the orange banner. Map the company when the accountant is ready, then use
+*Post missing to ERPNext*.
+
 ## Catching up
 
 Documents submitted while the link was off (or before ERPNext was installed) show an orange

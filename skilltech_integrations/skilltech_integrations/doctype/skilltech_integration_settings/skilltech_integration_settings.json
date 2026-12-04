@@ -19,7 +19,14 @@
   "lms_scores_as_cats",
   "section_5",
   "enable_education",
-  "education_auto_match"
+  "education_auto_match",
+  "section_6",
+  "enable_hrms",
+  "hrms_auto_match",
+  "column_7",
+  "hrms_sync_left",
+  "section_8",
+  "enable_enest_stock"
  ],
  "fields": [
   {
@@ -118,6 +125,48 @@
    "fieldname": "education_auto_match",
    "fieldtype": "Check",
    "label": "Education Auto Match"
+  },
+  {
+   "fieldname": "section_6",
+   "fieldtype": "Section Break",
+   "label": "HRMS (Frappe HR)"
+  },
+  {
+   "default": "1",
+   "description": "When HRMS is installed: link Staff Members to HR Employees",
+   "fieldname": "enable_hrms",
+   "fieldtype": "Check",
+   "label": "Enable Hrms"
+  },
+  {
+   "default": "1",
+   "description": "Link a new Staff Member to the Employee with the same user or email",
+   "fieldname": "hrms_auto_match",
+   "fieldtype": "Check",
+   "label": "Hrms Auto Match"
+  },
+  {
+   "fieldname": "column_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "description": "When HR sets an Employee to Left, set the linked Staff Member to Left",
+   "fieldname": "hrms_sync_left",
+   "fieldtype": "Check",
+   "label": "Hrms Sync Left"
+  },
+  {
+   "fieldname": "section_8",
+   "fieldtype": "Section Break",
+   "label": "enest_stock (movable property custody)"
+  },
+  {
+   "default": "1",
+   "description": "When enest_stock is installed: create custody requests (drafts) from Resource Issues; enest's approval workflow stays in charge",
+   "fieldname": "enable_enest_stock",
+   "fieldtype": "Check",
+   "label": "Enable Enest Stock"
   }
  ],
  "index_web_pages_for_search": 1,

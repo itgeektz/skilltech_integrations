@@ -50,6 +50,28 @@ def partner_fields():
 			],
 			"Cohort": [_ro("lms_batch", "LMS Batch", "LMS Batch", "end_date")],
 		},
+		"hrms": {
+			"Staff Member": [
+				{"fieldname": "employee", "label": "HR Employee", "fieldtype": "Link", "options": "Employee",
+					"insert_after": "user", "no_copy": 1, "description": "Same person's Employee record in HRMS"},
+			],
+		},
+		"enest_stock": {
+			"Training Resource": [
+				{"fieldname": "stock_section", "label": "Stock and custody (enest_stock)", "fieldtype": "Section Break", "insert_after": "serial_or_asset_no"},
+				{"fieldname": "erpnext_item", "label": "ERPNext Item", "fieldtype": "Link", "options": "Item", "insert_after": "stock_section"},
+				{"fieldname": "store_warehouse", "label": "Store warehouse", "fieldtype": "Link", "options": "Warehouse", "insert_after": "erpnext_item",
+					"description": "Where the item is kept when nobody has it"},
+			],
+			"Training Centre": [
+				{"fieldname": "custody_warehouse", "label": "Custody warehouse (enest_stock)", "fieldtype": "Link", "options": "Warehouse",
+					"insert_after": "campus_manager", "description": "Tracks items held by trainees and staff of this centre"},
+			],
+			"Resource Issue": [
+				_ro("custody_request", "Custody request", "Movable Property Custody Request", "return_condition"),
+				_ro("custody_return", "Custody return", "Movable Property Custody Request", "custody_request"),
+			],
+		},
 		"education": {
 			"Trainee": [
 				{"fieldname": "education_student", "label": "Education Student", "fieldtype": "Link", "options": "Student",

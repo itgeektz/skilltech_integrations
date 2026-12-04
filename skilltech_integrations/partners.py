@@ -2,11 +2,13 @@
 
 import frappe
 
-PARTNERS = ("erpnext", "lms", "education")
+PARTNERS = ("erpnext", "lms", "education", "hrms", "enest_stock")
 SETTING = {
 	"erpnext": "enable_erpnext_accounting",
 	"lms": "enable_lms",
 	"education": "enable_education",
+	"hrms": "enable_hrms",
+	"enest_stock": "enable_enest_stock",
 }
 
 

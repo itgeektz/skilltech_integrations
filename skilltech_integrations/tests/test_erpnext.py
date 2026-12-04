@@ -90,6 +90,22 @@ class TestERPNextAccounting(TestCase):
 		self.assertGreaterEqual(res["invoices"], 1)
 		self.assertTrue(frappe.db.get_value("Fee Invoice", inv.name, "erpnext_sales_invoice"))
 
+	def test_unmapped_company_is_not_posted_then_caught_up(self):
+		"""ERPNext installed only for HRMS: SkillTech fees must keep working until accounting is mapped."""
+		frappe.db.set_value("School Company", "Test NGO Kenya", "erpnext_company", None)
+		t = make_trainee("Zuri")
+		inv = make_invoice(t)
+		p = pay(inv, 3000, "Cash")
+		self.assertFalse(inv.get("erpnext_sales_invoice"))
+		self.assertFalse(p.get("erpnext_payment_entry"))
+		self.acc = prepare_erpnext()  # maps the company again
+		from skilltech_integrations.erpnext_link import post_missing
+
+		res = post_missing(from_date=nowdate())
+		self.assertGreaterEqual(res["invoices"], 1)
+		self.assertGreaterEqual(res["payments"], 1)
+		self.assertTrue(frappe.db.get_value("Fee Payment", p.name, "erpnext_payment_entry"))
+
 	def test_currency_mismatch_is_blocked(self):
 		usd = frappe.db.get_value("Company", {"default_currency": ("!=", "KES")})
 		if not usd:

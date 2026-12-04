@@ -66,6 +66,47 @@
 		},
 	});
 
+	frappe.ui.form.on("Staff Member", {
+		refresh(frm) {
+			if (frm.is_new() || !on("hrms")) return;
+			if (frm.doc.employee) {
+				frappe.call("skilltech_integrations.hrms_link.hr_summary", { staff_member: frm.doc.name }).then((r) => {
+					const d = r.message || {};
+					if (!d.employee) return;
+					const e = d.employee;
+					panel(frm, "hr", __("HR record (HRMS)"),
+						`<div><a href="${frappe.utils.get_form_link("Employee", e.name)}">${esc(e.employee_name)}</a> — ${esc(e.status)}</div>` +
+						`<div class="text-muted">${esc(e.designation || "")} ${e.department ? "· " + esc(e.department) : ""}</div>` +
+						`<div>${__("Approved leave this year")}: <b>${d.leave_days_this_year || 0}</b> ${__("days")}</div>`);
+				});
+			} else {
+				frm.add_custom_button(__("Create HR Employee"), () =>
+					frappe.prompt([{ fieldname: "date_of_birth", fieldtype: "Date", label: __("Date of birth"), reqd: 1 }], (v) =>
+						frappe.call({ method: "skilltech_integrations.hrms_link.create_employee",
+							args: { staff_member: frm.doc.name, date_of_birth: v.date_of_birth } }).then(() => frm.reload_doc()),
+						__("Create the Employee in HRMS")), __("Links"));
+			}
+		},
+	});
+
+	frappe.ui.form.on("Resource Issue", {
+		refresh(frm) {
+			if (frm.is_new() || !on("enest_stock")) return;
+			frappe.call("skilltech_integrations.enest_link.custody_status", { resource_issue: frm.doc.name }).then((r) => {
+				const d = r.message || {};
+				const line = (k, label) => d[k]
+					? `<div>${label}: <a href="${frappe.utils.get_form_link("Movable Property Custody Request", d[k].name)}">${esc(d[k].name)}</a> — <b>${esc(d[k].state)}</b></div>` : "";
+				if (d.custody_request || d.custody_return)
+					panel(frm, "custody", __("Custody (enest_stock)"), line("custody_request", __("Issue")) + line("custody_return", __("Return")));
+				const make = (method, label) => frm.add_custom_button(label, () =>
+					frappe.call({ method, args: { resource_issue: frm.doc.name } }).then((x) => frappe.set_route("Form", "Movable Property Custody Request", x.message)), __("Links"));
+				if (!d.custody_request) make("skilltech_integrations.enest_link.create_custody_request", __("Create custody request"));
+				else if (frm.doc.returned && !d.custody_return && d.custody_request.docstatus === 1)
+					make("skilltech_integrations.enest_link.create_custody_return", __("Create custody return"));
+			});
+		},
+	});
+
 	["Fee Invoice", "Fee Payment"].forEach((dt) =>
 		frappe.ui.form.on(dt, {
 			refresh(frm) {
