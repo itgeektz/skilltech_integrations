@@ -1,0 +1,168 @@
+{
+ "actions": [],
+ "creation": "2026-12-03 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "partner_status",
+  "section_1",
+  "enable_erpnext_accounting",
+  "post_sponsor_invoices",
+  "column_2",
+  "erpnext_customer_group",
+  "erpnext_territory",
+  "erpnext_item_group",
+  "section_3",
+  "enable_lms",
+  "lms_auto_enrol",
+  "column_4",
+  "lms_scores_as_cats",
+  "section_5",
+  "enable_education",
+  "education_auto_match"
+ ],
+ "fields": [
+  {
+   "fieldname": "partner_status",
+   "fieldtype": "HTML",
+   "label": "Installed partner apps"
+  },
+  {
+   "fieldname": "section_1",
+   "fieldtype": "Section Break",
+   "label": "ERPNext accounting"
+  },
+  {
+   "default": "1",
+   "description": "When ERPNext is installed: post fee invoices as Sales Invoices and fee payments as Payment Entries",
+   "fieldname": "enable_erpnext_accounting",
+   "fieldtype": "Check",
+   "label": "Enable Erpnext Accounting"
+  },
+  {
+   "default": "1",
+   "description": "Bill the sponsored part of a fee invoice to the Sponsor as a separate Sales Invoice",
+   "fieldname": "post_sponsor_invoices",
+   "fieldtype": "Check",
+   "label": "Post Sponsor Invoices"
+  },
+  {
+   "fieldname": "column_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Individual",
+   "description": "Customer Group for trainees (falls back to the root group)",
+   "fieldname": "erpnext_customer_group",
+   "fieldtype": "Data",
+   "label": "Erpnext Customer Group"
+  },
+  {
+   "default": "All Territories",
+   "fieldname": "erpnext_territory",
+   "fieldtype": "Data",
+   "label": "Erpnext Territory"
+  },
+  {
+   "default": "Services",
+   "description": "Item Group for fee items (created automatically, e.g. STK-TUITION)",
+   "fieldname": "erpnext_item_group",
+   "fieldtype": "Data",
+   "label": "Erpnext Item Group"
+  },
+  {
+   "fieldname": "section_3",
+   "fieldtype": "Section Break",
+   "label": "Online learning (Frappe LMS)"
+  },
+  {
+   "default": "1",
+   "description": "When LMS is installed: each Cohort gets an LMS Batch and enrolled trainees join it with their own login",
+   "fieldname": "enable_lms",
+   "fieldtype": "Check",
+   "label": "Enable Lms"
+  },
+  {
+   "default": "1",
+   "description": "Enrol trainees automatically when their Enrolment is created",
+   "fieldname": "lms_auto_enrol",
+   "fieldtype": "Check",
+   "label": "Lms Auto Enrol"
+  },
+  {
+   "fieldname": "column_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "description": "Off: LMS quiz scores stay in LMS (shown on the trainee). On: they are also imported as CATs.",
+   "fieldname": "lms_scores_as_cats",
+   "fieldtype": "Check",
+   "label": "Lms Scores As Cats"
+  },
+  {
+   "fieldname": "section_5",
+   "fieldtype": "Section Break",
+   "label": "Education app (normal schools)"
+  },
+  {
+   "default": "1",
+   "description": "When Education is installed: link a Trainee to the same person's Education Student",
+   "fieldname": "enable_education",
+   "fieldtype": "Check",
+   "label": "Enable Education"
+  },
+  {
+   "default": "1",
+   "description": "Suggest / link automatically by email, phone, or name + date of birth",
+   "fieldname": "education_auto_match",
+   "fieldtype": "Check",
+   "label": "Education Auto Match"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-03 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "SkillTech Integrations",
+ "name": "SkillTech Integration Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "SkillTech Admin",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "SkillTech Accountant"
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

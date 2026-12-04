@@ -1,0 +1,33 @@
+[project]
+name = "skilltech_integrations"
+authors = [
+    { name = "SkillTech", email = "dev@skilltech.example" }
+]
+description = "Optional links between SkillTech and ERPNext (accounting), Frappe LMS (online learning) and the Education app"
+requires-python = ">=3.10"
+readme = "README.md"
+dynamic = ["version"]
+dependencies = [
+    # Frappe is installed by bench; no extra Python packages are needed.
+]
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+# Frappe Cloud reads this block to decide which bench versions can install the app.
+# The same code runs on Frappe v15, v16 and v17 (develop). See docs/versioning.md.
+[tool.bench.frappe-dependencies]
+frappe = ">=15.0.0-dev,<18.0.0-dev"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["F", "E", "W", "I", "UP"]
+ignore = ["E501", "F403", "F405", "UP007", "UP006", "UP035"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "tab"
